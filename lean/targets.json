@@ -24,6 +24,30 @@
           "value": "证明该递推式后，便可从 $a(5),\\ldots,a(18)$ 精确推出后续所有计数。"
         }
       },
+      "review": {
+        "boundary_cases": "There are no bonds at n = 1. The first recurrence instance is t = 0, which has left index 19 and lag indices 18 through 5. All indices in the recurrence fall inside the positive domain.",
+        "correspondence": {
+          "conclusion": "The displayed equality gives a(n) as an integer linear combination of a(n−1) through a(n−14). The frozen proposition asserts that equality with every coefficient and sign preserved.",
+          "correspondence": "Rank i*n+j puts the array cells in row-major order. Intercolumn row pairs (i,i) and (i+1,i) give the two original bond families, and subtracting each lag from t+19 gives exactly the frozen offsets.",
+          "definitions": "The finite count filters all functions Fin 5 × Fin n → Fin 3 by one equal-endpoint bond and by Canonical in row-major order. The column sweep implements the two bond families.",
+          "hypotheses": "The count is indexed from n = 1 in the entry. The recurrence ranges over every integer n ≥ 19, represented in Lean by n = t + 19 for t : ℕ.",
+          "reviewer": "site-review-D5rLGKb_aARm6RbiT2x3mNjNslx5PjYOQtaG6VryRFk",
+          "scope": "The equality concerns only the canonical five-row three-color count with exactly one defect. Recurrence minimality, different widths or budgets, and transfer matrix questions have separate scope.",
+          "source_statement": "OEIS A229590 NAME specifies the arrays, OFFSET starts indexing at 1, and FORMULA records the empirical equality for n > 18. The frozen README spells out the bond and first-appearance conventions."
+        },
+        "dependencies": "The frozen target imports Mathlib and defines its own counting predicates. The registered TrureTuring theorem is separate proof evidence and is used only by the proposed Solution.lean.",
+        "domains": "Coordinates are in Fin 5 × Fin n and colors are in Fin 3. Array counts are natural numbers and every count is cast to ℤ for the signed recurrence.",
+        "evidence": {
+          "audit_sha256": "0b7518775e4c4723ebb7666406ab94f276e31dd47c553624ed517bb9ad5baee0",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1ff655d1e7d6d9c2414fd0307e202a4836189b01f81465b10dc952db5751cd30"
+        },
+        "nonvacuity": "The array filter has concrete examples at n = 3 in the OEIS entry. The universal equality has no side premise, and t = 0 instantiates the original threshold.",
+        "preparer": "site-publication-ab3810e9a8d15dd76c7a214f80641e346c0c180d",
+        "reviewer": "site-review-D5rLGKb_aARm6RbiT2x3mNjNslx5PjYOQtaG6VryRFk",
+        "source_sha256": "555f27726c6eb2114cc494fef9ee02e64102ea6811e311430dc55f2cf254ac19",
+        "target_digest": "d694dbe48a75532350744c3f343f2f9fa56a11d5850fccf1c50ac204c7bd2c55"
+      },
       "source": {
         "authors": [
           "R. H. Hardin"
@@ -34,7 +58,7 @@
         "revision": "ab3810e9a8d15dd76c7a214f80641e346c0c180d",
         "sha256": "555f27726c6eb2114cc494fef9ee02e64102ea6811e311430dc55f2cf254ac19"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d694dbe48a75532350744c3f343f2f9fa56a11d5850fccf1c50ac204c7bd2c55"
     }
   }
