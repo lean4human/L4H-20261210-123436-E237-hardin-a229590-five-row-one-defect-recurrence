@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For $n\\ge 1$, let $a(n)$ be the number of $5\\times n$ arrays over $\\{0,1,2\\}$ with exactly one monochromatic bond and with colors first introduced in the order $0,1,2$ when the cells are read row by row, from left to right within each row. Some colors may be absent. The bonds are the horizontal and antidiagonal neighbor pairs.",
+      "id": "array-count",
+      "lean_fragment": "def Hardin229590Target.a (n : ℕ) : ℕ :=\n  letI : DecidablePred (fun A : Fin 5 × Fin n → Fin 3 =>\n    @Hardin229590Target.Canonical (Fin 5 × Fin n)\n      (LinearOrder.lift' finProdFinEquiv finProdFinEquiv.injective).toLT 3 A) :=\n    fun _ => by unfold Hardin229590Target.Canonical; infer_instance\n  (Finset.univ.filter fun A : Fin 5 × Fin n → Fin 3 =>\n    Hardin229590Target.defects ∅ Hardin229590Target.between\n      (List.ofFn fun j i => A (i, j)) = 1 ∧\n    (@Hardin229590Target.Canonical (Fin 5 × Fin n)\n      (LinearOrder.lift' finProdFinEquiv finProdFinEquiv.injective).toLT 3 A)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Rows and columns are numbered from zero. Each unordered bond joins $(i,j)$ to $(i,j+1)$ when $0\\le i<5$ and $0\\le j<n-1$, or joins $(i,j+1)$ to $(i+1,j)$ when $0\\le i<4$ and $0\\le j<n-1$. These pairs give the entire bond set.",
+      "id": "bond-graph",
+      "lean_fragment": "def Hardin229590Target.between : Finset (Fin 5 × Fin 5) :=\n  {(0,0),(1,1),(2,2),(3,3),(4,4),(1,0),(2,1),(3,2),(4,3)}\n\n/-- Count the bonds with equal endpoint colors. -/\ndef Hardin229590Target.bondDefects {q k : ℕ} (E : Finset (Fin k × Fin k))\n    (r t : Hardin229590Target.Row q k) : ℕ :=\n  (E.filter fun e => r e.1 = t e.2).card\n\ndef Hardin229590Target.tailDefects {q k : ℕ} (H V : Finset (Fin k × Fin k)) :\n    Hardin229590Target.Row q k → List (Hardin229590Target.Row q k) → ℕ\n  | _, [] => 0\n  | r, t :: ts => Hardin229590Target.bondDefects V r t +\n      Hardin229590Target.bondDefects H t t + Hardin229590Target.tailDefects H V t ts\n\ndef Hardin229590Target.defects {q k : ℕ} (H V : Finset (Fin k × Fin k)) :\n    List (Hardin229590Target.Row q k) → ℕ\n  | [] => 0\n  | r :: rs => Hardin229590Target.bondDefects H r r +\n      Hardin229590Target.tailDefects H V r rs",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The first-appearance rule means that before a cell with color $c$, each color smaller than $c$ has already occurred. A color may be absent.",
+      "id": "first-appearance",
+      "lean_fragment": "def Hardin229590Target.Canonical {C : Type*} [LT C] {k : ℕ} (A : C → Fin k) : Prop :=\n  ∀ i b, b < A i → ∃ j, j < i ∧ A j = b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the empirical recurrence in OEIS A229590 hold for every integer $n\\ge 19$?\n\n$$\n\\begin{aligned}\na(n)={}&32a(n-1)-384a(n-2)+2200a(n-3)-6494a(n-4)\\\\\n &+9016a(n-5)-816a(n-6)-14888a(n-7)+18879a(n-8)\\\\\n &-5464a(n-9)-7472a(n-10)+8336a(n-11)-3648a(n-12)\\\\\n &+768a(n-13)-64a(n-14).\n\\end{aligned}\n$$",
+      "id": "universal-recurrence",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ t : ℕ,\n    (Hardin229590Target.a (t + 19) : ℤ) =\n      32 * (Hardin229590Target.a (t + 18) : ℤ) -\n      384 * (Hardin229590Target.a (t + 17) : ℤ) +\n      2200 * (Hardin229590Target.a (t + 16) : ℤ) -\n      6494 * (Hardin229590Target.a (t + 15) : ℤ) +\n      9016 * (Hardin229590Target.a (t + 14) : ℤ) -\n      816 * (Hardin229590Target.a (t + 13) : ℤ) -\n      14888 * (Hardin229590Target.a (t + 12) : ℤ) +\n      18879 * (Hardin229590Target.a (t + 11) : ℤ) -\n      5464 * (Hardin229590Target.a (t + 10) : ℤ) -\n      7472 * (Hardin229590Target.a (t + 9) : ℤ) +\n      8336 * (Hardin229590Target.a (t + 8) : ℤ) -\n      3648 * (Hardin229590Target.a (t + 7) : ℤ) +\n      768 * (Hardin229590Target.a (t + 6) : ℤ) -\n      64 * (Hardin229590Target.a (t + 5) : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The counts are natural numbers, and the identity is taken over $\\mathbb Z$.",
+      "id": "signed-arithmetic",
+      "lean_fragment": "(Hardin229590Target.a (t + 19) : ℤ) =\n      32 * (Hardin229590Target.a (t + 18) : ℤ) -\n      384 * (Hardin229590Target.a (t + 17) : ℤ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ab3810e9a8d15dd76c7a214f80641e346c0c180d",
+  "reading": {
+    "en": {
+      "contribution": "The target fixes the literal array count and tests the signed fourteen-lag identity at every integer index from 19 onward, formalized as t + 19 for arbitrary natural t.",
+      "credit": "R. H. Hardin is credited for the 2013 OEIS entry and its empirical recurrence. The TrureTuring team is credited separately for the fixed Lean theorem proving the full recurrence.",
+      "motivation": "The A229590 entry reports an empirical rule for canonical five-row strips. Its validity would determine every count from index 19 onward from the fourteen counts at indices 5 through 18.",
+      "statement": "For $n\\ge 1$, let $a(n)$ be the number of $5\\times n$ arrays over $\\{0,1,2\\}$ with exactly one monochromatic bond and with colors first introduced in the order $0,1,2$ when the cells are read row by row, from left to right within each row. Some colors may be absent. The bonds are the horizontal and antidiagonal neighbor pairs.\n\nDoes the empirical recurrence in OEIS A229590 hold for every integer $n\\ge 19$?\n\n$$\n\\begin{aligned}\na(n)={}&32a(n-1)-384a(n-2)+2200a(n-3)-6494a(n-4)\\\\\n &+9016a(n-5)-816a(n-6)-14888a(n-7)+18879a(n-8)\\\\\n &-5464a(n-9)-7472a(n-10)+8336a(n-11)-3648a(n-12)\\\\\n &+768a(n-13)-64a(n-14).\n\\end{aligned}\n$$",
+      "title": "Hardin's OEIS A229590 recurrence for five-row three-colorings with one defect"
+    },
+    "zh": {
+      "contribution": "Lean 按原样定义数组计数，将每个整数 n ≥ 19 写成自然数 t 加 19，并对所有 t 陈述带符号的十四滞后递推等式。",
+      "credit": "R. H. Hardin 是 2013 年 OEIS 条目的署名作者，条目把递推列为经验公式。已证明完整递推的固定 Lean 定理归功于 TrureTuring 团队。",
+      "motivation": "OEIS A229590 记录了五行规范着色条带计数的经验规律。若递推成立，只需下标 5 至 18 的十四个计数，就能确定从下标 19 开始的所有计数。",
+      "statement": "对 $n\\ge 1$，设 $a(n)$ 为满足下列条件的 $5\\times n$ 数组的个数。数组取值于 $\\{0,1,2\\}$，恰有一条边的两个端点颜色相同。按从上到下逐行、每行从左到右的顺序读数组时，颜色按 $0,1,2$ 的顺序首次出现。允许有颜色未使用。边取水平方向与反对角线方向的相邻格对。\n\nOEIS A229590 给出的经验递推式是否对每个整数 $n\\ge 19$ 都成立？\n\n$$\n\\begin{aligned}\na(n)={}&32a(n-1)-384a(n-2)+2200a(n-3)-6494a(n-4)\\\\\n &+9016a(n-5)-816a(n-6)-14888a(n-7)+18879a(n-8)\\\\\n &-5464a(n-9)-7472a(n-10)+8336a(n-11)-3648a(n-12)\\\\\n &+768a(n-13)-64a(n-14).\n\\end{aligned}\n$$",
+      "title": "Hardin 的 OEIS A229590 递推式：恰有一条缺陷边的五行三着色"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-123436-E237-hardin-a229590-five-row-one-defect-recurrence",
+  "review_scope": {
+    "boundary_cases": "There are no bonds at n = 1. The first recurrence instance is t = 0, which has left index 19 and lag indices 18 through 5. All indices in the recurrence fall inside the positive domain.",
+    "correspondence": {
+      "conclusion": "The displayed equality gives a(n) as an integer linear combination of a(n−1) through a(n−14). The frozen proposition asserts that equality with every coefficient and sign preserved.",
+      "correspondence": "Rank i*n+j puts the array cells in row-major order. Intercolumn row pairs (i,i) and (i+1,i) give the two original bond families, and subtracting each lag from t+19 gives exactly the frozen offsets.",
+      "definitions": "The finite count filters all functions Fin 5 × Fin n → Fin 3 by one equal-endpoint bond and by Canonical in row-major order. The column sweep implements the two bond families.",
+      "hypotheses": "The count is indexed from n = 1 in the entry. The recurrence ranges over every integer n ≥ 19, represented in Lean by n = t + 19 for t : ℕ.",
+      "reviewer": "site-review-D5rLGKb_aARm6RbiT2x3mNjNslx5PjYOQtaG6VryRFk",
+      "scope": "The equality concerns only the canonical five-row three-color count with exactly one defect. Recurrence minimality, different widths or budgets, and transfer matrix questions have separate scope.",
+      "source_statement": "OEIS A229590 NAME specifies the arrays, OFFSET starts indexing at 1, and FORMULA records the empirical equality for n > 18. The frozen README spells out the bond and first-appearance conventions."
+    },
+    "dependencies": "The frozen target imports Mathlib and defines its own counting predicates. The registered TrureTuring theorem is separate proof evidence and is used only by the proposed Solution.lean.",
+    "domains": "Coordinates are in Fin 5 × Fin n and colors are in Fin 3. Array counts are natural numbers and every count is cast to ℤ for the signed recurrence.",
+    "nonvacuity": "The array filter has concrete examples at n = 3 in the OEIS entry. The universal equality has no side premise, and t = 0 instantiates the original threshold.",
+    "preparer": "site-publication-ab3810e9a8d15dd76c7a214f80641e346c0c180d",
+    "reviewer": "site-review-D5rLGKb_aARm6RbiT2x3mNjNslx5PjYOQtaG6VryRFk",
+    "source_sha256": "555f27726c6eb2114cc494fef9ee02e64102ea6811e311430dc55f2cf254ac19",
+    "target_digest": "d694dbe48a75532350744c3f343f2f9fa56a11d5850fccf1c50ac204c7bd2c55"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. H. Hardin"
+    ],
+    "locator": "A229590, FORMULA, the line beginning “Empirical: a(n) = 32*a(n-1)” and specifying n > 18. NAME and OFFSET define the counted arrays and indexing.",
+    "path": "README.md",
+    "prior_credit": "Hardin’s OEIS entry supplies the array count and records the recurrence as empirical. The TrureTuring team proved the full recurrence for the row-major canonical count in its fixed Lean declaration HardinA229590Strip.result (see the prior-solution reference).",
+    "revision": "ab3810e9a8d15dd76c7a214f80641e346c0c180d",
+    "sha256": "555f27726c6eb2114cc494fef9ee02e64102ea6811e311430dc55f2cf254ac19"
+  },
+  "source_digest": "555f27726c6eb2114cc494fef9ee02e64102ea6811e311430dc55f2cf254ac19",
+  "sources": {
+    "README.md": {
+      "sha256": "555f27726c6eb2114cc494fef9ee02e64102ea6811e311430dc55f2cf254ac19"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nabbrev Hardin229590Target.Row (q k : ℕ) := Fin k → Fin q\n\n/-- Row pairs for horizontal and antidiagonal bonds from one column to the next. -/\ndef Hardin229590Target.between : Finset (Fin 5 × Fin 5) :=\n  {(0,0),(1,1),(2,2),(3,3),(4,4),(1,0),(2,1),(3,2),(4,3)}\n\n/-- Count the bonds with equal endpoint colors. -/\ndef Hardin229590Target.bondDefects {q k : ℕ} (E : Finset (Fin k × Fin k))\n    (r t : Hardin229590Target.Row q k) : ℕ :=\n  (E.filter fun e => r e.1 = t e.2).card\n\ndef Hardin229590Target.tailDefects {q k : ℕ} (H V : Finset (Fin k × Fin k)) :\n    Hardin229590Target.Row q k → List (Hardin229590Target.Row q k) → ℕ\n  | _, [] => 0\n  | r, t :: ts => Hardin229590Target.bondDefects V r t +\n      Hardin229590Target.bondDefects H t t + Hardin229590Target.tailDefects H V t ts\n\ndef Hardin229590Target.defects {q k : ℕ} (H V : Finset (Fin k × Fin k)) :\n    List (Hardin229590Target.Row q k) → ℕ\n  | [] => 0\n  | r :: rs => Hardin229590Target.bondDefects H r r +\n      Hardin229590Target.tailDefects H V r rs\n\n/-- Each color at a cell has every smaller color occurring at an earlier cell. -/\ndef Hardin229590Target.Canonical {C : Type*} [LT C] {k : ℕ} (A : C → Fin k) : Prop :=\n  ∀ i b, b < A i → ∃ j, j < i ∧ A j = b\n\n/-- Count the canonical five-row arrays with exactly one monochromatic bond. -/\ndef Hardin229590Target.a (n : ℕ) : ℕ :=\n  letI : DecidablePred (fun A : Fin 5 × Fin n → Fin 3 =>\n    @Hardin229590Target.Canonical (Fin 5 × Fin n)\n      (LinearOrder.lift' finProdFinEquiv finProdFinEquiv.injective).toLT 3 A) :=\n    fun _ => by unfold Hardin229590Target.Canonical; infer_instance\n  (Finset.univ.filter fun A : Fin 5 × Fin n → Fin 3 =>\n    Hardin229590Target.defects ∅ Hardin229590Target.between\n      (List.ofFn fun j i => A (i, j)) = 1 ∧\n    (@Hardin229590Target.Canonical (Fin 5 × Fin n)\n      (LinearOrder.lift' finProdFinEquiv finProdFinEquiv.injective).toLT 3 A)).card\n\n/-- OEIS A229590, empirical recurrence for the column index n ≥ 19. -/\ndef wishpool_target_prop : Prop :=\n  ∀ t : ℕ,\n    (Hardin229590Target.a (t + 19) : ℤ) =\n      32 * (Hardin229590Target.a (t + 18) : ℤ) -\n      384 * (Hardin229590Target.a (t + 17) : ℤ) +\n      2200 * (Hardin229590Target.a (t + 16) : ℤ) -\n      6494 * (Hardin229590Target.a (t + 15) : ℤ) +\n      9016 * (Hardin229590Target.a (t + 14) : ℤ) -\n      816 * (Hardin229590Target.a (t + 13) : ℤ) -\n      14888 * (Hardin229590Target.a (t + 12) : ℤ) +\n      18879 * (Hardin229590Target.a (t + 11) : ℤ) -\n      5464 * (Hardin229590Target.a (t + 10) : ℤ) -\n      7472 * (Hardin229590Target.a (t + 9) : ℤ) +\n      8336 * (Hardin229590Target.a (t + 8) : ℤ) -\n      3648 * (Hardin229590Target.a (t + 7) : ℤ) +\n      768 * (Hardin229590Target.a (t + 6) : ℤ) -\n      64 * (Hardin229590Target.a (t + 5) : ℤ)\n",
+    "state": "preparing",
+    "target_digest": "d694dbe48a75532350744c3f343f2f9fa56a11d5850fccf1c50ac204c7bd2c55"
+  },
+  "target_id": "proposition"
+}
