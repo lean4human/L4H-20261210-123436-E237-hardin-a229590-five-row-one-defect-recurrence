@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-123436-E237-hardin-a229590-five-row-one-defect-recurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For $n\\ge 1$, let $a(n)$ be the number of $5\\times n$ arrays over $\\{0,1,2\\}$ with exactly one monochromatic bond and with colors first introduced in the order $0,1,2$ when the cells are read row by row, from left to right within each row. Some colors may be absent. The bonds are the horizontal and antidiagonal neighbor pairs.\n\nDoes the empirical recurrence in OEIS A229590 hold for every integer $n\\ge 19$?\n\n$$\n\\begin{aligned}\na(n)={}&32a(n-1)-384a(n-2)+2200a(n-3)-6494a(n-4)\\\\\n &+9016a(n-5)-816a(n-6)-14888a(n-7)+18879a(n-8)\\\\\n &-5464a(n-9)-7472a(n-10)+8336a(n-11)-3648a(n-12)\\\\\n &+768a(n-13)-64a(n-14).\n\\end{aligned}\n$$",
+          "title": "Hardin's OEIS A229590 recurrence for five-row three-colorings with one defect",
+          "value": "A proof would turn the empirical rule into an exact way to obtain every later count from $a(5),\\ldots,a(18)$."
+        },
+        "zh": {
+          "statement": "对 $n\\ge 1$，设 $a(n)$ 为满足下列条件的 $5\\times n$ 数组的个数。数组取值于 $\\{0,1,2\\}$，恰有一条边的两个端点颜色相同。按从上到下逐行、每行从左到右的顺序读数组时，颜色按 $0,1,2$ 的顺序首次出现。允许有颜色未使用。边取水平方向与反对角线方向的相邻格对。\n\nOEIS A229590 给出的经验递推式是否对每个整数 $n\\ge 19$ 都成立？\n\n$$\n\\begin{aligned}\na(n)={}&32a(n-1)-384a(n-2)+2200a(n-3)-6494a(n-4)\\\\\n &+9016a(n-5)-816a(n-6)-14888a(n-7)+18879a(n-8)\\\\\n &-5464a(n-9)-7472a(n-10)+8336a(n-11)-3648a(n-12)\\\\\n &+768a(n-13)-64a(n-14).\n\\end{aligned}\n$$",
+          "title": "Hardin 的 OEIS A229590 递推式：恰有一条缺陷边的五行三着色",
+          "value": "证明该递推式后，便可从 $a(5),\\ldots,a(18)$ 精确推出后续所有计数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. H. Hardin"
+        ],
+        "locator": "A229590, FORMULA, the line beginning “Empirical: a(n) = 32*a(n-1)” and specifying n > 18. NAME and OFFSET define the counted arrays and indexing.",
+        "path": "README.md",
+        "prior_credit": "Hardin’s OEIS entry supplies the array count and records the recurrence as empirical. The TrureTuring team proved the full recurrence for the row-major canonical count in its fixed Lean declaration HardinA229590Strip.result (see the prior-solution reference).",
+        "revision": "ab3810e9a8d15dd76c7a214f80641e346c0c180d",
+        "sha256": "555f27726c6eb2114cc494fef9ee02e64102ea6811e311430dc55f2cf254ac19"
+      },
+      "state": "preparing",
+      "target_digest": "d694dbe48a75532350744c3f343f2f9fa56a11d5850fccf1c50ac204c7bd2c55"
+    }
+  }
 }
