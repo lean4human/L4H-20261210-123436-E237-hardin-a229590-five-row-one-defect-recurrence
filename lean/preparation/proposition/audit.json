@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n = 1 there are no bonds and the count is zero, as displayed in the entry. The Lean extension to n = 0 is unused by the recurrence.",
+      "clause": "array-count",
+      "conclusion": "The cardinality defines a(n) as a natural count of qualifying arrays, with each qualifying function contributing once.",
+      "definitions": "The filtered cardinality gives the literal count with exactly one equal-endpoint bond and the row-major Canonical predicate.",
+      "dependencies": "The count uses the local defects and Canonical definitions, finite function enumeration, and the row-major order lifted along finProdFinEquiv.",
+      "hypotheses": "The board has five rows and n columns. The palette comprises 0, 1 and 2, and some colors may be absent under the first-appearance condition.",
+      "nonvacuity": "The first n = 3 array in the OEIS example has its single equal-endpoint bond from cell (3,1) to cell (4,0) in zero-based coordinates.",
+      "quantifiers": "For each positive column count the source counts all arrays of that size. The univ filter ranges over every function from Fin 5 × Fin n to Fin 3.",
+      "scope_and_credit": "The literal count is specified by Hardin in the NAME and OFFSET fields. The later Lean proof uses the same count in its own a definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The last column has no successor, and the bottom row cannot supply an upper antidiagonal endpoint. At n = 1 the sweep has no transitions.",
+      "clause": "bond-graph",
+      "conclusion": "The recursive sweep counts precisely the equal-color endpoints in these two bond families. The count passes the empty within-column set.",
+      "definitions": "The unordered pair (i,j+1) with (i+1,j) becomes (i+1,i) in left-column to right-column order. The diagonal row pairs (i,i) encode horizontal bonds.",
+      "dependencies": "List.ofFn visits the columns in order. tailDefects applies between only to consecutive columns, and bondDefects filters by endpoint equality.",
+      "hypotheses": "Both bond families require j+1<n. Horizontal rows range over 0 through 4 and antidiagonal upper rows range over 0 through 3.",
+      "nonvacuity": "Already at n = 2 the graph has five horizontal bonds and four antidiagonal bonds. At n = 3 the OEIS example realizes one defect.",
+      "quantifiers": "For every adjacent column pair the sweep checks each of the five horizontal pairs and each of the four antidiagonal pairs once.",
+      "scope_and_credit": "Hardin’s NAME specifies horizontal and antidiagonal connectivity. The frozen coordinate description agrees with the fixed archive’s explicit pairs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first cell of a nonempty array must be 0. When color 2 is absent the predicate still applies normally to any 0 and 1 cells.",
+      "clause": "first-appearance",
+      "conclusion": "First appearances form an initial segment of the list 0, 1, 2 in order. Repeated occurrences and unused larger colors are permitted.",
+      "definitions": "The order lifted along finProdFinEquiv compares rank i*n+j for coordinates (i,j), matching left-to-right reading within consecutive rows.",
+      "dependencies": "Canonical depends on the strict order on cells and the finite palette. The defect recursion sweeps columns independently of this cell order.",
+      "hypotheses": "The condition is imposed on every counted array over Fin 3 in the lifted strict cell order, and there is no surjectivity assumption.",
+      "nonvacuity": "The first n = 3 example begins its first appearances with 0, then 1, then 2. The all-zero assignment satisfies this ordering predicate alone.",
+      "quantifiers": "For every cell i and every color b smaller than its color, there must exist an earlier cell j with color b.",
+      "scope_and_credit": "The row-major convention comes from Hardin’s NAME field. The frozen manuscript expands it into the earlier-smaller-color condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At t=0 the left index is 19 and the right indices run from 18 down to 5. No term needs zero, a negative index, or an unstated initial value.",
+      "clause": "universal-recurrence",
+      "conclusion": "All fourteen signed coefficients in the displayed equality match the OEIS source. The target asserts the equality in its positive direction.",
+      "definitions": "The symbol a denotes the filtered natural array count. Lag k uses offset 19−k in the natural index, with k ranging from 1 through 14.",
+      "dependencies": "The recurrence uses only the target’s natural count and integer arithmetic. The fixed result theorem supplies external proof evidence.",
+      "hypotheses": "The threshold is precisely the FORMULA field’s n>18 for integer indices. The fixed size, palette and defect budget are built into a.",
+      "nonvacuity": "The equality is required at t=0 and every later natural t. The declarations define the count at every index used on either side.",
+      "quantifiers": "Every natural t gives n=t+19, and every integer n≥19 gives exactly one such t. There is no premise restricting the quantifier.",
+      "scope_and_credit": "Hardin’s FORMULA is marked empirical. TrureTuring’s HardinA229590Strip.result proves the entire registered identity at the fixed revision.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=19 all fourteen lag indices are positive, while the subtraction operations already take place in ℤ at that first instance.",
+      "clause": "signed-arithmetic",
+      "conclusion": "Integer arithmetic retains all negative contributions in the OEIS expression and avoids truncating any intermediate difference.",
+      "definitions": "The function a returns ℕ, and the explicit type annotations coerce its values into ℤ before the additions and subtractions.",
+      "dependencies": "The signed calculation uses the standard natural-to-integer cast and arithmetic on ℤ. The count itself remains the same finite cardinality.",
+      "hypotheses": "The counted quantities are nonnegative integers because they are cardinalities. The recurrence adds and subtracts their integer multiples.",
+      "nonvacuity": "The specified equality compares defined integer values even at t=0. A negative coefficient imposes no extra hypothesis on its count.",
+      "quantifiers": "At every permitted n, the left count and each lagged count are interpreted as integers in the same single equality.",
+      "scope_and_credit": "The signs come directly from the OEIS empirical recurrence. The fixed upstream result uses the same integer interpretation for each count.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1ff655d1e7d6d9c2414fd0307e202a4836189b01f81465b10dc952db5751cd30",
+  "repository": "lean4human/L4H-20261210-123436-E237-hardin-a229590-five-row-one-defect-recurrence",
+  "reviewer_operation": "site-review-D5rLGKb_aARm6RbiT2x3mNjNslx5PjYOQtaG6VryRFk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README’s original statement and definitions cover A229590 NAME, OFFSET and its single empirical FORMULA. The clauses check the finite array domain, both unordered bond families, exactly one monochromatic pair, the row-major first-appearance rule, the positive counting domain, every n ≥ 19, each of the fourteen lagged terms and exact integer arithmetic. COMMENTS and CROSSREFS provide related entries with separate scopes. The fixed TrureTuring declaration proves the registered equality in the asserted direction.",
+  "source_digest": "555f27726c6eb2114cc494fef9ee02e64102ea6811e311430dc55f2cf254ac19",
+  "target_id": "proposition"
+}
